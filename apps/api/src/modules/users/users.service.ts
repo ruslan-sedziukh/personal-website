@@ -6,7 +6,7 @@ import { User } from './entities/user.entity';
 
 export interface CreateInitialUserInput {
   readonly email: string;
-  readonly passwordHash: string;
+  readonly password: string;
 }
 
 export class UserAlreadyExistsError extends Error {
@@ -40,7 +40,7 @@ export class UsersService {
 
       const user = manager.create(User, {
         email: normalizeEmail(input.email),
-        passwordHash: input.passwordHash,
+        password: input.password,
       });
       const savedUser = await manager.save(user);
 
@@ -65,10 +65,17 @@ export class UsersService {
     return user ?? null;
   }
 
-  async updatePasswordHash(
-    userId: number,
-    passwordHash: string,
-  ): Promise<void> {
-    await this.usersRepository.update(userId, { passwordHash });
+  // TODO(create-admin): remove this temp method
+  // It just added here to return password
+  async findSoleUserWithPassword(): Promise<User | null> {
+    return this.usersRepository
+      .createQueryBuilder('user')
+      .addSelect('user.password')
+      .orderBy('user.id', 'ASC')
+      .getOne();
+  }
+
+  async updatePassword(userId: number, password: string): Promise<void> {
+    await this.usersRepository.update(userId, { password });
   }
 }

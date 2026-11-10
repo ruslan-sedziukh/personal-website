@@ -9,12 +9,11 @@ const bootstrap = async () => {
   const app = await NestFactory.create(AppModule);
 
   const userService = app.get(UsersService);
-  const user = await userService.findSoleUser();
+  const user = await userService.findSoleUserWithPassword();
 
   if (user) {
-    console.log(console.log('email:', user.email));
-
-    console.log(console.log('passowrdHash:', user.passwordHash));
+    console.log('email:', user.email);
+    console.log('password:', user.password);
 
     app.listen(process.env.PORT ?? 3000);
 
@@ -25,7 +24,7 @@ const bootstrap = async () => {
 
   await userService.createInitialUser({
     email: email.toString(),
-    passwordHash: password.toString(),
+    password: password.toString(),
   });
 
   app.listen(process.env.PORT ?? 3000);
