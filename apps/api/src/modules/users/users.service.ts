@@ -29,6 +29,7 @@ export class UsersService {
 
   async createInitialUser(input: CreateInitialUserInput): Promise<User> {
     return this.usersRepository.manager.transaction(async (manager) => {
+      // `pg_advisory_xact_lock` is a PostgreSQL feature that prevents two simultaneous actions - https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADVISORY-LOCKS
       await manager.query('SELECT pg_advisory_xact_lock($1::bigint)', [
         INITIAL_USER_CREATION_LOCK_KEY,
       ]);
