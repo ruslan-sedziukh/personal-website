@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import * as bcrypt from 'bcrypt';
 
 import { User } from './entities/user.entity';
 
@@ -38,22 +39,18 @@ export class UsersService {
         throw new UserAlreadyExistsError();
       }
 
+      const salt = await bcrypt.genSalt();
+      const hashedPassword = await bcrypt.hash(input.password, salt);
+
       const user = manager.create(User, {
         email: normalizeEmail(input.email),
-        password: input.password,
+        password: hashedPassword,
       });
+
       const savedUser = await manager.save(user);
 
       return manager.findOneByOrFail(User, { id: savedUser.id });
     });
-  }
-
-  findByEmailWithPasswordHash(email: string): Promise<User | null> {
-    return this.usersRepository
-      .createQueryBuilder('user')
-      .addSelect('user.passwordHash')
-      .where('user.email = :email', { email: normalizeEmail(email) })
-      .getOne();
   }
 
   async findSoleUser(): Promise<User | null> {
@@ -63,16 +60,6 @@ export class UsersService {
     });
 
     return user ?? null;
-  }
-
-  // TODO(create-admin): remove this temp method
-  // It just added here to return password
-  async findSoleUserWithPassword(): Promise<User | null> {
-    return this.usersRepository
-      .createQueryBuilder('user')
-      .addSelect('user.password')
-      .orderBy('user.id', 'ASC')
-      .getOne();
   }
 
   async updatePassword(userId: number, password: string): Promise<void> {

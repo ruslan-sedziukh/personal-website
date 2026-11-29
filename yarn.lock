@@ -5222,6 +5222,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/bcrypt@npm:^6":
+  version: 6.0.0
+  resolution: "@types/bcrypt@npm:6.0.0"
+  dependencies:
+    "@types/node": "npm:*"
+  checksum: 10c0/48b66408838f5eb59791da5a77260cef59a5291ce0945f2caa3b5a6158c44b321b684b4aa7dce771852c63271c766cadd587374273451b300377a17015c1d51d
+  languageName: node
+  linkType: hard
+
 "@types/body-parser@npm:*":
   version: 1.19.6
   resolution: "@types/body-parser@npm:1.19.6"
@@ -6447,6 +6456,7 @@ __metadata:
     "@nestjs/testing": "npm:^11.0.12"
     "@nestjs/typeorm": "npm:^11.0.1"
     "@swc/jest": "npm:^0.2.39"
+    "@types/bcrypt": "npm:^6"
     "@types/cookie-parser": "npm:^1.4.10"
     "@types/express": "npm:^5.0.6"
     "@types/jest": "npm:^29.5.14"
@@ -6455,6 +6465,7 @@ __metadata:
     "@types/passport-jwt": "npm:^4.0.1"
     "@types/prompt": "npm:^1"
     argon2: "npm:^0.45.1"
+    bcrypt: "npm:^6.0.0"
     class-validator: "npm:^0.15.1"
     cli-testing-library: "npm:^4.0.0"
     cookie-parser: "npm:^1.4.7"
@@ -7000,6 +7011,17 @@ __metadata:
   version: 0.6.1
   resolution: "batch@npm:0.6.1"
   checksum: 10c0/925a13897b4db80d4211082fe287bcf96d297af38e26448c857cee3e095c9792e3b8f26b37d268812e7f38a589f694609de8534a018b1937d7dc9f84e6b387c5
+  languageName: node
+  linkType: hard
+
+"bcrypt@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "bcrypt@npm:6.0.0"
+  dependencies:
+    node-addon-api: "npm:^8.3.0"
+    node-gyp: "npm:latest"
+    node-gyp-build: "npm:^4.8.4"
+  checksum: 10c0/006e69d4b3f0f021051fa9d998a768721a51dde28e7848e3e775ab608ba3476b25fa9262a7082ececbb0d493b0b6ca83673a6f3810b114fe90ec1bc6ae4b35b2
   languageName: node
   linkType: hard
 
@@ -12988,7 +13010,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-addon-api@npm:^8.9.0":
+"node-addon-api@npm:^8.3.0, node-addon-api@npm:^8.9.0":
   version: 8.9.2
   resolution: "node-addon-api@npm:8.9.2"
   dependencies:

@@ -10,6 +10,7 @@
     "@nestjs/platform-express": "^11.0.12",
     "@nestjs/typeorm": "^11.0.1",
     "argon2": "^0.45.1",
+    "bcrypt": "^6.0.0",
     "class-validator": "^0.15.1",
     "cookie-parser": "^1.4.7",
     "passport": "^0.7.0",
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@nestjs/testing": "^11.0.12",
     "@swc/jest": "^0.2.39",
+    "@types/bcrypt": "^6",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/jest": "^29.5.14",
