@@ -14,7 +14,7 @@ const bootstrap = async () => {
   if (!user) {
     const { email, password } = await promptCredentials();
 
-    await userService.createInitialUser({
+    await userService.createUser({
       email: email.toString(),
       password: password.toString(),
     });

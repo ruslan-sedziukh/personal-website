@@ -5,7 +5,7 @@ import * as bcrypt from 'bcrypt';
 
 import { User } from './entities/user.entity';
 
-export interface CreateInitialUserInput {
+export interface CreateUserInput {
   readonly email: string;
   readonly password: string;
 }
@@ -28,7 +28,7 @@ export class UsersService {
     private readonly usersRepository: Repository<User>,
   ) {}
 
-  async createInitialUser(input: CreateInitialUserInput): Promise<User> {
+  async createUser(input: CreateUserInput): Promise<User> {
     return this.usersRepository.manager.transaction(async (manager) => {
       // `pg_advisory_xact_lock` is a PostgreSQL feature that prevents two simultaneous actions - https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADVISORY-LOCKS
       await manager.query('SELECT pg_advisory_xact_lock($1::bigint)', [
