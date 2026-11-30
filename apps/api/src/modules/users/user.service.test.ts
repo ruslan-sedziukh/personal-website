@@ -1,4 +1,3 @@
-import { vi, it, expect, describe, beforeEach } from 'vitest';
 import { Test } from '@nestjs/testing';
 import { UsersService } from './users.service';
 
