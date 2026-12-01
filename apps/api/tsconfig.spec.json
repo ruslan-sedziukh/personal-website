@@ -4,5 +4,10 @@
     "outDir": "../../dist/out-tsc/apps/api-spec",
     "types": ["vitest/globals", "node"]
   },
-  "include": ["src/**/*.test.ts", "test/**/*.ts", "./vitest.config.ts"]
+  "include": [
+    "src/**/*.test.ts",
+    "test/**/*.ts",
+    "./vitest.config.ts",
+    "./vitest-setup.ts"
+  ]
 }
