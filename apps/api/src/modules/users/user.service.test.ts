@@ -12,11 +12,11 @@ describe('UserService', () => {
         TypeOrmModule.forRootAsync({
           useFactory: () => ({
             type: 'postgres',
-            host: 'localhost',
-            port: 5433,
-            username: 'memica_user',
-            password: 'halal-shawarma-dash-cafe',
-            database: 'memica',
+            host: process.env.DB_HOST,
+            port: Number(process.env.DB_PORT),
+            username: process.env.DB_USERNAME,
+            password: process.env.DB_PASSWORD,
+            database: process.env.DB_NAME,
             entities: [User],
             synchronize: true,
           }),
