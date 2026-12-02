@@ -40,12 +40,8 @@ describe('UserService', () => {
         password,
       });
 
-      expect(false).toBeFalsy();
-
-      // expect(result).toEqual({
-      //   email,
-      //   password,
-      // });
+      expect(result).toHaveProperty('email', email);
+      expect(result).toHaveProperty('password', undefined);
     });
   });
 });
