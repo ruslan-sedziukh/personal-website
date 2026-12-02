@@ -23,7 +23,7 @@ The API listens at `http://localhost:3000`.
 
 ### Running tests
 
-Create another `.env.tests` file with credentials for testing database. It is required to run some tests, for example for `User` service.
+Create another `.env.test` file with credentials for testing database. It is required to run some tests, for example for `User` service.
 
 ## Commands
 
