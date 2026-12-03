@@ -5,7 +5,6 @@ import { User } from './entities/user.entity';
 
 describe('UserService', () => {
   let usersService: UsersService;
-  // let moduleRef: TestingModule;
 
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -63,7 +62,9 @@ describe('UserService', () => {
         password,
       });
 
-      await expect(secondCreateResult).rejects.toThrow();
+      await expect(secondCreateResult).rejects.toThrow(
+        'The single user account already exists',
+      );
     });
   });
 });
