@@ -1,4 +1,4 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
 import { UsersService } from './users.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
@@ -31,11 +31,6 @@ describe('UserService', () => {
 
     usersService = moduleRef.get(UsersService);
   });
-
-  // afterEach(() => {
-  //   const user = moduleRef.get(User);
-  //   await user.createQueryBuilder().delete().from(User).execute();
-  // });
 
   describe('createUser', () => {
     it('creates user if there is no other user stored', async () => {
