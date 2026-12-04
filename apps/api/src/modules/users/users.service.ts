@@ -1,12 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import * as bcrypt from 'bcrypt';
 
 import { User } from './entities/user.entity';
 
-export interface CreateInitialUserInput {
+export interface CreateUserInput {
   readonly email: string;
-  readonly passwordHash: string;
+  readonly password: string;
 }
 
 export class UserAlreadyExistsError extends Error {
@@ -27,8 +28,9 @@ export class UsersService {
     private readonly usersRepository: Repository<User>,
   ) {}
 
-  async createInitialUser(input: CreateInitialUserInput): Promise<User> {
+  async createUser(input: CreateUserInput): Promise<User> {
     return this.usersRepository.manager.transaction(async (manager) => {
+      // `pg_advisory_xact_lock` is a PostgreSQL feature that prevents two simultaneous actions - https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADVISORY-LOCKS
       await manager.query('SELECT pg_advisory_xact_lock($1::bigint)', [
         INITIAL_USER_CREATION_LOCK_KEY,
       ]);
@@ -37,22 +39,18 @@ export class UsersService {
         throw new UserAlreadyExistsError();
       }
 
+      const salt = await bcrypt.genSalt();
+      const hashedPassword = await bcrypt.hash(input.password, salt);
+
       const user = manager.create(User, {
         email: normalizeEmail(input.email),
-        passwordHash: input.passwordHash,
+        password: hashedPassword,
       });
+
       const savedUser = await manager.save(user);
 
       return manager.findOneByOrFail(User, { id: savedUser.id });
     });
-  }
-
-  findByEmailWithPasswordHash(email: string): Promise<User | null> {
-    return this.usersRepository
-      .createQueryBuilder('user')
-      .addSelect('user.passwordHash')
-      .where('user.email = :email', { email: normalizeEmail(email) })
-      .getOne();
   }
 
   async findSoleUser(): Promise<User | null> {
@@ -64,10 +62,7 @@ export class UsersService {
     return user ?? null;
   }
 
-  async updatePasswordHash(
-    userId: number,
-    passwordHash: string,
-  ): Promise<void> {
-    await this.usersRepository.update(userId, { passwordHash });
+  async updatePassword(userId: number, password: string): Promise<void> {
+    await this.usersRepository.update(userId, { password });
   }
 }

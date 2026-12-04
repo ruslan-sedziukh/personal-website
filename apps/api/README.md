@@ -4,6 +4,8 @@ Current application is a NestJS application managed by the repository's Yarn and
 
 ## Local development
 
+### Starting dev server
+
 From the repository root, create your local environment file and start PostgreSQL:
 
 ```bash
@@ -19,7 +21,13 @@ yarn api:dev
 
 The API listens at `http://localhost:3000`.
 
-## Authentication commands
+### Running tests
+
+Create another `.env.test` file with credentials for testing database. It is required to run some tests, for example for `User` service.
+
+## Commands
+
+### Authentication commands
 
 Run these commands from the repository root after configuring `apps/api/.env` and starting PostgreSQL:
 
@@ -30,7 +38,7 @@ yarn api:auth:reset-password
 
 Both commands require an interactive terminal. They prompt for credentials without echoing passwords, never create an HTTP endpoint, and are intended only for someone with deployment or database access.
 
-## Database commands
+### Database commands
 
 Run these commands from the repository root:
 
@@ -42,7 +50,7 @@ yarn api:db:reset  # Stop PostgreSQL and remove its local data volume
 
 Never commit `apps/api/.env`; it contains local configuration and is ignored by Git.
 
-## Workspace commands
+### Workspace commands
 
 Run API-only targets from the repository root:
 

@@ -2,25 +2,24 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { promptCredentials } from './utils/cli/prompt-credentials/prompt-credentials';
-import { CLI_COMMANDS } from './constants/cli-commands.constant';
-
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
-}
-
-const authBootstrap = async () => {
-  promptCredentials();
-};
+import { UsersService } from './modules/users/users.service';
 
 const main = async () => {
-  const command = process.argv[2];
+  const app = await NestFactory.create(AppModule);
 
-  if (command === CLI_COMMANDS.AUTH_BOOTSTRAP) {
-    await authBootstrap();
-  } else {
-    bootstrap();
+  const userService = app.get(UsersService);
+  const user = await userService.findSoleUser();
+
+  if (!user) {
+    const { email, password } = await promptCredentials();
+
+    await userService.createUser({
+      email: email.toString(),
+      password: password.toString(),
+    });
   }
+
+  app.listen(process.env.PORT ?? 3000);
 };
 
 main();

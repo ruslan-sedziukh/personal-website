@@ -1,4 +1,9 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity()
 export class User {
@@ -8,8 +13,9 @@ export class User {
   @Column({ unique: true })
   email!: string;
 
+  // `select: false` excludes field from queries by default. This helps prevent accidentally returning it in API responses. See [TypeORM’s hidden columns documentation](https://typeorm.io/docs/query-builder/select-query-builder/#hidden-columns).
   @Column({ select: false })
-  passwordHash!: string;
+  password!: string;
 
   @CreateDateColumn({
     type: 'timestamptz',
