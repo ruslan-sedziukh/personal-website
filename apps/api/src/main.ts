@@ -4,7 +4,7 @@ import { AppModule } from './app.module';
 import { promptCredentials } from './utils/cli/prompt-credentials/prompt-credentials';
 import { UsersService } from './modules/users/users.service';
 
-const bootstrap = async () => {
+const main = async () => {
   const app = await NestFactory.create(AppModule);
 
   const userService = app.get(UsersService);
@@ -20,10 +20,6 @@ const bootstrap = async () => {
   }
 
   app.listen(process.env.PORT ?? 3000);
-};
-
-const main = async () => {
-  bootstrap();
 };
 
 main();
