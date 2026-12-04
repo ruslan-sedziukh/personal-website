@@ -2,7 +2,6 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { promptCredentials } from './utils/cli/prompt-credentials/prompt-credentials';
-// import { CLI_COMMANDS } from './constants/cli-commands.constant';
 import { UsersService } from './modules/users/users.service';
 
 const bootstrap = async () => {
@@ -24,8 +23,6 @@ const bootstrap = async () => {
 };
 
 const main = async () => {
-  // const command = process.argv[2];
-
   bootstrap();
 };
 
