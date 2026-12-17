@@ -3,7 +3,6 @@
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "../../dist/apps/api",
-    "baseUrl": "src/main.ts",
     "module": "commonjs",
     "declaration": true,
     "removeComments": true,
