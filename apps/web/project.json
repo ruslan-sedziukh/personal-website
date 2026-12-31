@@ -12,11 +12,11 @@
         "outputPath": "dist/apps/web"
       }
     },
-    "dev": {
-      "executor": "@nx/next:server",
+    "serve": {
+      "executor": "@nx/next:node",
       "options": {
         "buildTarget": "web:build",
-        "dev": true,
+        "watch": true,
         "port": 3001
       }
     },

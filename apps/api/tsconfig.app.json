@@ -19,6 +19,6 @@
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "./declaration.d.ts"],
   "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts", "test/**/*.ts"]
 }
