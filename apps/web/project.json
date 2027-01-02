@@ -4,14 +4,6 @@
   "sourceRoot": "apps/web/src",
   "projectType": "application",
   "targets": {
-    "build": {
-      "executor": "@nx/next:build",
-      "outputs": ["{workspaceRoot}/dist/apps/web"],
-      "options": {
-        "root": "apps/web",
-        "outputPath": "dist/apps/web"
-      }
-    },
     "serve": {
       "executor": "@nx/next:node",
       "options": {
